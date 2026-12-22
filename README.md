@@ -18,7 +18,7 @@ The extension ships no decoder of its own. Every accessor — the solver main mo
 
 The browser always gets the first try: a format it may support is only taken over when it actually fails to decode it. A format whose pipeline the registry does not publish — or whose decoder carries patent obligations you have not agreed to — is left alone and reported as unavailable, with the reason named. The toolbar badge counts the elements taken over on the current tab; the popup lists them, shows the registry in use, flags any module whose patent status is not royalty-free, and lets you switch the extension off per site.
 
-It is the browser-extension form of the MutationObserver approach described in *Enabling Browser Support of Arbitrary Multimedia via Dynamic WebAssembly-Based Pipelines* (§4.2), built on the Showcase `scripts/MutationObserver.js` demo and the `universal-*` Web Components.
+It is the browser-extension form of the MutationObserver approach introduced with the pipelines of *Removing Browser Multimedia Format Limitations through Standardized Filter Pipelines* (MHV 2026, [doi:10.1145/3789239.3793269](https://doi.org/10.1145/3789239.3793269)), built on the Showcase `scripts/MutationObserver.js` demo and the `universal-*` Web Components.
 
 ## Layout
 
