@@ -40,7 +40,7 @@
       using: "mm_solver_minimal", with: ["avif_1", "libaom_1"],
       magic: [[4, "6674797061766966"], [4, "6674797061766973"]] },
     { id: "heif", kind: IMAGE, ext: ["heif", "heic", "heifs", "heics", "hif"], mime: ["image/heif", "image/heic", "image/heif-sequence", "image/heic-sequence"], native: true,
-      using: "mm_solver_minimal", with: ["libheif_1"],
+      using: "mm_solver", with: ["heif_1", "libde265_1", "yuvrgb_1"],
       magic: [[4, "6674797068656963"], [4, "6674797068656978"], [4, "667479706D696631"], [4, "667479706D736631"], [4, "6674797068656966"]] },
     { id: "webp", kind: IMAGE, ext: ["webp"], mime: ["image/webp"], native: true,
       using: "mm_solver_minimal", with: ["libwebp_1"],
