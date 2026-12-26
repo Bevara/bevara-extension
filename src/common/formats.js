@@ -196,7 +196,7 @@
       magic: [[0, "457874656E646564204D6F64756C653A"], [0, "494D504D"], [44, "5343524D"]] },
 
     /* --------------------------------------------------------------- video */
-    /* Every video pipeline ends in isobmff_1 + libx264_1 (fragmented MP4 /
+    /* Every video pipeline ends in mp4mx_1 + libx264_1 (fragmented MP4 /
      * H.264, the one thing every browser plays) plus libopusenc_1 so that
      * progressive playback has an MSE-accepted audio codec; those three are
      * appended by the observer, `with` lists only the demuxer/decoders. */
@@ -208,10 +208,10 @@
       using: "mm_solver", with: ["ogg_1", "vorbis_1", "theora_1"],
       magic: [[0, "4F676753", "*", "807468656F7261"]] },
     { id: "hevc", kind: VIDEO, ext: ["hevc", "h265", "265"], mime: ["video/hevc", "video/h265"], probe: 'video/mp4; codecs="hvc1.1.6.L93.B0"', native: true,
-      using: "mm_solver", with: ["libde265_1", "libfaad_1"],
+      using: "mm_solver", with: ["rfnalu_1", "libde265_1", "libfaad_1"],
       magic: [] },
     { id: "vvc", kind: VIDEO, ext: ["vvc", "h266", "266"], mime: ["video/vvc", "video/h266"], probe: 'video/mp4; codecs="vvc1.1.L93.CQA.O0+3"', native: false,
-      using: "mm_solver", with: ["libOpenVVC_1", "libfaad_1"],
+      using: "mm_solver", with: ["rfnalu_1", "libOpenVVC_1", "libfaad_1"],
       magic: [] },
     { id: "vp9", kind: VIDEO, ext: ["webm"], mime: ["video/webm"], probe: 'video/webm; codecs="vp9, opus"', native: true,
       using: "mm_solver", with: ["libvpx_1", "webmdmx_1"],
@@ -252,7 +252,10 @@
    * encoder gives progressive playback an audio codec MSE admits. Which of
    * these exist is a property of the registry, not of this file, so the tail
    * is assembled by pipelineFor() against the catalogue. */
-  const VIDEO_MUX = "isobmff_1";
+  const VIDEO_MUX = "mp4mx_1";
+  /* The H.264 of the browser's own encoder comes unframed, as do bare .265 and
+   * .266 streams: this cuts them into pictures. */
+  const VIDEO_REFRAMER = "rfnalu_1";
   const VIDEO_ENCODERS = { video: "libx264_1", audio: "libopusenc_1" };
 
   const byId = new Map(FORMATS.map(f => [f.id, f]));
@@ -370,6 +373,7 @@
         }
       } else {
         result.useWebcodec = true;
+        if (list.indexOf(VIDEO_REFRAMER) === -1) list.push(VIDEO_REFRAMER);
         result.notes.push(available(VIDEO_ENCODERS.video)
           ? "the WebAssembly H.264 encoder is patent-encumbered; this would use the browser's own encoder through WebCodecs instead"
           : "no WebAssembly H.264 encoder published; this would use the browser's own encoder through WebCodecs");

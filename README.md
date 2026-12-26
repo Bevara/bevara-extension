@@ -195,7 +195,7 @@ Speex, AC-3, DTS, ALAC, AIFF, AMR, APE, WavPack, Musepack, TTA, GSM, G.711/G.72x
 iLBC, Codec 2, LC3, SBC, MIDI, tracker modules. Video: Theora, HEVC, VVC,
 VP8/VP9, AV1, MPEG-1/2, AVS2, AVS3, EVC, Dirac, AVI (H.261/H.263, MJPEG, Ut
 Video), H.264. Each entry mirrors the pipeline used by the corresponding
-Showcase demo; every video pipeline gets `isobmff_1` plus an encoder tail
+Showcase demo; every video pipeline gets `mp4mx_1` plus an encoder tail
 (`libx264_1 + libopusenc_1`) appended, resolved against the catalogue.
 
 ## Test bench
@@ -212,7 +212,7 @@ open "http://localhost:8765/test/?force&bundle"       # prefer accessors/ over t
 open "http://localhost:8765/test/?force&encumbered"  # allow patent-encumbered accessors
 open "http://localhost:8765/test/?force&registry=http://localhost:9000"   # another registry
 open "http://localhost:8765/test/single.html?src=media/vvc.mp4&tag=video"
-open "http://localhost:8765/test/tag.html?src=media/trailer.ogg&with=ogg_1;vorbis_1;theora_1;isobmff_1&progressive"
+open "http://localhost:8765/test/tag.html?src=media/trailer.ogg&with=ogg_1;vorbis_1;theora_1;mp4mx_1&progressive"
 ```
 
 `window.__BEVARA_REPORTS__` collects the per-element outcome.
