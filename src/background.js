@@ -106,7 +106,10 @@ chrome.storage.onChanged.addListener((changes, area) => {
 /* ---------------------------------------------------------------- sniff */
 
 async function sniff(url) {
-  const res = await fetch(url, { headers: { Range: "bytes=0-4095" }, credentials: "omit" });
+  /* no-store: a start left in the cache is what the browser would then try to
+   * complete, and it stops there, without an error, when the server answers
+   * the rest with the whole file compressed (GitHub Pages does). */
+  const res = await fetch(url, { headers: { Range: "bytes=0-4095" }, credentials: "omit", cache: "no-store" });
   const contentType = res.headers.get("Content-Type") || "";
   const buf = await res.arrayBuffer();
   const bytes = new Uint8Array(buf.slice(0, 4096));
@@ -134,8 +137,7 @@ async function streamMedia(url, port) {
   const res = await fetch(url, { credentials: "omit" });
   if (!res.ok) throw new Error("HTTP " + res.status + " for " + url);
   port.postMessage({ type: "head", contentType: res.headers.get("Content-Type") || "application/octet-stream", size: Number(res.headers.get("Content-Length")) || 0 });
-  const reader = res.body.getReader();
-  let pending = [], pendingLen = 0;
+  let pending = [], pendingLen = 0, sent = 0;
   const flush = () => {
     if (!pendingLen) return;
     const merged = new Uint8Array(pendingLen);
@@ -144,11 +146,29 @@ async function streamMedia(url, port) {
     port.postMessage({ type: "chunk", data: toBase64(merged) });
     pending = []; pendingLen = 0;
   };
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    pending.push(value); pendingLen += value.length;
-    if (pendingLen >= CHUNK) flush();
+  /* Forwards a body, leaving out the first `skip` bytes, already sent. */
+  const forward = async (body, skip) => {
+    const reader = body.getReader();
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const part = skip ? value.subarray(Math.min(skip, value.length)) : value;
+      skip -= value.length - part.length;
+      if (!part.length) continue;
+      pending.push(part); pendingLen += part.length; sent += part.length;
+      if (pendingLen >= CHUNK) flush();
+    }
+  };
+  await forward(res.body, 0);
+  /* Shorter than announced: the browser could not join its cached start with
+   * the server's answer. Read it again, around the cache. The length of a
+   * compressed body is not that of the file, so it says nothing here. */
+  const size = Number(res.headers.get("Content-Length")) || 0;
+  if (!res.headers.get("Content-Encoding") && sent < size) {
+    const again = await fetch(url, { credentials: "omit", cache: "no-store" });
+    if (!again.ok) throw new Error("HTTP " + again.status + " for " + url);
+    await forward(again.body, sent);
+    if (sent < size) throw new Error("incomplete answer (" + sent + " of " + size + " bytes) for " + url);
   }
   flush();
   port.postMessage({ type: "done" });
