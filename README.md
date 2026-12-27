@@ -118,6 +118,10 @@ encoder for that is `libx264`, which is `licence-required`. Rather than put the
 whole of video behind the option, the pipeline falls back to the H.264 encoder
 the browser already ships, through WebCodecs — see the next section.
 
+That route needs `rfnalu_1`, which cuts the encoder's H.264 into pictures. The
+registry marks it **under-review**; since it decodes nothing, the extension
+accepts it by name, and only while it has that status.
+
 ## The registry
 
 Accessors come from `https://registry.bevara.ddns.net` by default; the

@@ -39,7 +39,7 @@
 
   <fieldset>
     <legend>Patents</legend>
-    <label><input type="checkbox" id="allowEncumbered"> <span>Use patent-encumbered accessors<small>Each accessor on the registry declares a patent status. By default only those marked <b>royalty-free</b> or <b>expired</b> are used; formats whose decoder is marked <b>licence-required</b> (HEVC, VVC, AVS2/3, EVC, AAC, H.264 encoding…) or <b>under-review</b> (AV1, VP9, DTS, AMR, LC3, SBC), and any with no declared status, are left to the browser and reported in the popup. Turning this on uses them anyway — practising those formats may require a licence from their patent holders in your jurisdiction.</small></span></label>
+    <label><input type="checkbox" id="allowEncumbered"> <span>Use patent-encumbered accessors<small>Each accessor on the registry declares a patent status. By default only those marked <b>royalty-free</b> or <b>expired</b> are used, plus <b>rfnalu_1</b>, which cuts video streams into pictures and decodes nothing; formats whose decoder is marked <b>licence-required</b> (HEVC, VVC, AVS2/3, EVC, AAC, H.264 encoding…) or <b>under-review</b> (AV1, VP9, DTS, AMR, LC3, SBC), and any with no declared status, are left to the browser and reported in the popup. Turning this on uses them anyway — practising those formats may require a licence from their patent holders in your jurisdiction.</small></span></label>
   </fieldset>
 
   <fieldset>

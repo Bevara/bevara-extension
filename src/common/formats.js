@@ -189,10 +189,10 @@
       using: "mm_solver_minimal", with: ["libsbc_1"],
       magic: [[0, "9C"]] },
     { id: "midi", kind: AUDIO, ext: ["mid", "midi", "kar"], mime: ["audio/midi", "audio/x-midi"], probe: "audio/midi", native: false,
-      using: "mm_solver_minimal", with: ["libmidi_1"],
+      using: "mm_solver", with: ["libmidi_1"],
       magic: [[0, "4D546864"]] },
     { id: "tracker", kind: AUDIO, ext: ["mod", "xm", "s3m", "it", "mptm", "669", "med", "okt", "stm"], mime: ["audio/x-mod", "audio/mod", "audio/xm", "audio/x-xm", "audio/s3m", "audio/x-s3m", "audio/it", "audio/x-it"], probe: "audio/x-mod", native: false,
-      using: "mm_solver_minimal", with: ["libxmp_1"],
+      using: "mm_solver", with: ["libxmp_1"],
       magic: [[0, "457874656E646564204D6F64756C653A"], [0, "494D504D"], [44, "5343524D"]] },
 
     /* --------------------------------------------------------------- video */

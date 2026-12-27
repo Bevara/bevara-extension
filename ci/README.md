@@ -33,9 +33,10 @@ instead of on the backlog it inherited. The list cannot quietly rot either: a
 listed sample that starts passing is reported as a failure, which is the signal
 to delete its entry.
 
-Today that is the four MPEG-1/2 samples. The same content decodes through the
-player - the Showcase `mpeg2` demo passes - so it is the extension's route that
-breaks, not the codec. Not yet diagnosed.
+Today that is two MPEG-1/2 program streams, `mpeg1_short.mpg` and
+`mpeg2_audio.mpg`. The same content decodes through the player - the Showcase
+`mpeg2` demo passes - so it is the extension's route that breaks, not the
+codec. Not yet diagnosed.
 
 ## What the agent cannot do
 

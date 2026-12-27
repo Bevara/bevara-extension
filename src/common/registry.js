@@ -161,9 +161,16 @@
    * two say either that a licence is needed to practise the format
    * ("licence-required") or that the question is open ("under-review"), and
    * an undeclared status says nothing at all. The extension leaves all three
-   * alone unless the user turns them on. */
+   * alone unless the user turns them on.
+   *
+   * One exception, by name and for one status only: rfnalu_1 decodes nothing.
+   * It cuts the H.264 of the browser's own encoder into pictures, which every
+   * video needs, so its open status would keep Theora, MPEG-2, Dirac and AVI
+   * from playing. Formats whose decoder is restricted stay restricted, and
+   * "licence-required" on rfnalu_1 itself would stop it again. */
   const PATENT_RANK = { "licence-required": 3, "under-review": 2, "expired": 1, "royalty-free": 0 };
   const UNRESTRICTED = ["royalty-free", "expired"];
+  const DECODES_NOTHING = { rfnalu_1: "under-review" };
 
   function statusOf(cat, module) {
     const m = cat.modules.get(module);
@@ -171,7 +178,8 @@
   }
 
   function isRestricted(cat, module) {
-    return UNRESTRICTED.indexOf(statusOf(cat, module)) === -1;
+    const status = statusOf(cat, module);
+    return UNRESTRICTED.indexOf(status) === -1 && DECODES_NOTHING[module] !== status;
   }
 
   /* [{ module, status }] for every module of a pipeline the user has not
